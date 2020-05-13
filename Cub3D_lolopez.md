@@ -46,3 +46,12 @@ Indenter sont code permettra de mieux comprendre ce dernier.
 > https://github.com/42LyonTuteurs/code-reviews/issues/8
 > https://github.com/42LyonTuteurs/code-reviews/issues/11
 
+Une fonction free + pointeur a NULL permet de simplifier le code:
+`void  ft_strdel(char **str)
+{
+    if (*str)
+    {
+        free(*str);
+        *str = NULL;
+    }
+}`
