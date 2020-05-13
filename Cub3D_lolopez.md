@@ -46,12 +46,47 @@ Indenter sont code permettra de mieux comprendre ce dernier.
 > https://github.com/42LyonTuteurs/code-reviews/issues/8
 > https://github.com/42LyonTuteurs/code-reviews/issues/11
 
-Une fonction free + pointeur a NULL permet de simplifier le code:
-`void  ft_strdel(char **str)
-{
-    if (*str)
+Une fonction free + pointeur a NULL permet de simplifier le code.
+
+```c
+    void	ft_strdel(char **as)
     {
-        free(*str);
-        *str = NULL;
+	if (as != NULL)
+	{
+		free(*as);
+		*as = NULL;
+	}
     }
-}`
+```
+
+## Include de Header
+
+En utilisant le -I a la compilation pour indiquer le dossier des headers, il est possible d'inclure avec le chemin relatif.
+
+## Declarer une structure global
+
+`exemple:`
+```c
+struct s_data
+{
+    int   x;
+    int   y;
+    char  *str;
+};
+
+struct s_data  data(void)
+{
+   static struct s_data data = (struct s_data){};
+
+   return (&data);
+}
+
+int  main(void)
+{
+    data()->x = 89;
+    data()->y = 1;
+    data()->str = ft_strdup("pouet");
+}
+```
+
+
