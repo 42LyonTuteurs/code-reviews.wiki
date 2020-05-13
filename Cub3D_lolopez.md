@@ -93,6 +93,7 @@ int  main(void)
     data()->str = ft_strdup("pouet");
 }
 ```
+> https://github.com/42LyonTuteurs/code-reviews/issues/10
 
 ## Makefile, header
 
@@ -105,3 +106,4 @@ A ceci :
 ```c
 #include "cub3d.h"
 ```
+> https://github.com/42LyonTuteurs/code-reviews/issues/14
