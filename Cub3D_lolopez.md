@@ -4,11 +4,14 @@
 ## Implicite cast & Explicite Cast
 Dans d'autre langage telle que le **c++**, oblige de faire un cast explicite sur les mallocs, par exemple ceci n'est pas conseillé :
 
-`if (!(cub = malloc(sizeof(t_cub_data)))) return (ft_printf("Malloc() failed."));`
+```c
+if (!(cub = malloc(sizeof(t_cub_data)))) return (ft_printf("Malloc() failed."));
+```
 
 Tandis que ceci est plus approprié :
-
-`if (!(cub = (t_cub_data)malloc(sizeof(t_cub_data)))) return (ft_printf("Malloc() failed."));`
+```c
+if (!(cub = (t_cub_data)malloc(sizeof(t_cub_data)))) return (ft_printf("Malloc() failed."));
+```
 
 > https://github.com/42LyonTuteurs/code-reviews/issues/2
 
@@ -18,6 +21,7 @@ Il est important pour la lisibilité de son code de nommer ses fonctions dans un
 S'organiser dans ses dossier est une étape importante afin de permettre à toute l'équipe de se retrouver.
 Voici l'exemple d'une arborescence organisé :
 
+```
 ./includes/
 
 ./assets/
@@ -33,6 +37,7 @@ Voici l'exemple d'une arborescence organisé :
 ./srcs/keys/
 
 ./main.c
+```
 
 > https://github.com/42LyonTuteurs/code-reviews/issues/3
 > https://github.com/42LyonTuteurs/code-reviews/issues/4
@@ -46,7 +51,10 @@ Indenter sont code permettra de mieux comprendre ce dernier.
 > https://github.com/42LyonTuteurs/code-reviews/issues/8
 > https://github.com/42LyonTuteurs/code-reviews/issues/11
 
-Une fonction free + pointeur a NULL permet de simplifier le code.
+## Garbage collector, free, null
+
+Une fonction free + pointeur a NULL permet de simplifier le code et de s'assurer de ne pas faire un double free.
+La fonction strdel fait ce taff :
 
 ```c
     void	ft_strdel(char **as)
@@ -59,12 +67,9 @@ Une fonction free + pointeur a NULL permet de simplifier le code.
     }
 ```
 
-## Include de Header
+En utilisant une liste chaînée de pointeur, vous avez la possibilité de créer un garbage collector qui permettra de s'assurer de supprimer toutes les allocations de mémoire avant de finir un programme.
 
-En utilisant le -I a la compilation pour indiquer le dossier des headers, il est possible d'inclure avec le chemin relatif.
-
-## Declarer une structure global
-
+Vous pouvez aussi déclarer une structure global afin d’accéder a sa structure de partout.
 `exemple:`
 ```c
 struct s_data
@@ -89,4 +94,14 @@ int  main(void)
 }
 ```
 
+## Makefile, header
 
+En utilisant le -I a la compilation pour indiquer le dossier des header, cela vous permettra de renseigner seulement le nom du fichier des header et non son chemin.
+Ce qui permettra de passer de ceci :
+```c
+#include "../../includes/cub3d.h"
+```
+A ceci :
+```c
+#include "cub3d.h"
+```
