@@ -1,4 +1,4 @@
-Wiki officiel des code review de 42Lyon Auvergne Rhône Alpes
+Wiki des code review de 42Lyon Auvergne Rhône Alpes
 -
 
 ## Introduction
